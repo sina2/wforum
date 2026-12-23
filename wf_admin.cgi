@@ -363,7 +363,7 @@ sub decode {
 		$value =~ s/%([a-fA-F0-9][a-fA-F0-9])/pack("C", hex($1))/eg;
 
 		# &jcode'convert(*value, "sjis", "", "z");
-		Encode::encode( "Shift_JIS" , $value );
+		$value = Encode::encode( "Shift_JIS" , $value );
 
 		# É^ÉOèàóù
 		if ($tagkey == 0) {

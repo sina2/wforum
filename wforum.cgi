@@ -247,7 +247,7 @@ sub decode {
 
     # ƒVƒtƒgJIS•ÏŠ·
     # &jcode'convert(*value, "sjis", "", "z");
-    Encode::encode( "Shift_JIS" , $value );
+    $value = Encode::encode( "Shift_JIS" , $value );
 
     if ($tagkey == 0) {
       $value =~ s/&/&amp;/g;
