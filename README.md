@@ -1,6 +1,7 @@
 # wforum
+2000年8月頃から手元で動かしてる　Kent-web さんのweb forum v2.64　です。
 
-Kent-web さんのweb forum v2.64 を手元で動かすために改造したもの。
+いろいろ改造してます。
 
 
 再配布規定
