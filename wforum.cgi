@@ -1051,6 +1051,10 @@ sub footer {
   # 著作権表示（削除しないで下さい）
   print "<br><br><center><small><!-- $ver -->\n";
   print "- <a href=\"http://www.kent-web.com/\" target=\"_top\">Web Forum</a> -\n";
+  
+  #KENT-WEB 再配布規定に基づく表示
+  print "<BR> Edit: <a href=\"https://github.com/sina2/wforum\" target=\"_top\">sina2</a> \n"; 
+  
   print "</small></center>\n";
   print "</body></html>\n";
 }
