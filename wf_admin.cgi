@@ -12,7 +12,8 @@ $ver = 'WF ADMIN v2.6';
 #============#
 
 # 文字コードライブラリ
-require './jcode.pl';
+# require './jcode.pl';
+use Encode;
 
 # パスワード (半角英数字で)
 $pass = '0123';
@@ -361,7 +362,8 @@ sub decode {
 		$value =~ tr/+/ /;
 		$value =~ s/%([a-fA-F0-9][a-fA-F0-9])/pack("C", hex($1))/eg;
 
-		&jcode'convert(*value, "sjis", "", "z");
+		# &jcode'convert(*value, "sjis", "", "z");
+		Encode::encode( "Shift_JIS" , $value );
 
 		# タグ処理
 		if ($tagkey == 0) {

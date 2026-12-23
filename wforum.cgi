@@ -33,7 +33,9 @@ $ver = 'Web Forum v2.64'; # バージョン情報
 #============#
 
 # ライブラリ取込み
-require './jcode.pl';
+# require './jcode.pl';
+use Encode;
+
 require './fold.pl';
 
 # 掲示板タイトル名
@@ -244,7 +246,8 @@ sub decode {
     $value =~ s/%([a-fA-F0-9][a-fA-F0-9])/pack("C", hex($1))/eg;
 
     # シフトJIS変換
-    &jcode'convert(*value, "sjis", "", "z");
+    # &jcode'convert(*value, "sjis", "", "z");
+    Encode::encode( "Shift_JIS" , $value );
 
     if ($tagkey == 0) {
       $value =~ s/&/&amp;/g;
@@ -1322,8 +1325,12 @@ $in{'message'}
 ------------------------------------------------------------
 EOM
 
-  &jcode'convert(*MailSub,'jis');
-  &jcode'convert(*MailBody,'jis');
+  # &jcode'convert(*MailSub,'jis');
+  $MailSub = Encode::encode('iso-2022-jp',$MailSub);
+
+  #&jcode'convert(*MailBody,'jis');
+  $MailBody = Encode::encode('iso-2022-jp',$MailBody);
+
 
   if ($in{'email'} eq "") { $in{'email'} = 'nomail@xxx.xxx'; }
 
