@@ -247,7 +247,7 @@ sub decode {
 
     # ƒVƒtƒgJIS•ÏŠ·
     # &jcode'convert(*value, "sjis", "", "z");
-    $value = Encode::encode( "Shift_JIS" , $value );
+    # $value = Encode::encode( "Shift_JIS" , $value );
 
     if ($tagkey == 0) {
       $value =~ s/&/&amp;/g;
@@ -1362,7 +1362,15 @@ sub set_cookie {
   $youbi = ('Sun','Mon','Tue','Wed','Thu','Fri','Sat') [$wdayg];
 
   $date_gmt = "$youbi, $mdayg\-$month\-$yearg $hourg:$ming:$secg GMT";
-  $cook="name\:$in{'name'}\,email\:$in{'email'}\,url\:$in{'url'}\,pwd\:$in{'pwd'}\,pview\:$in{'pview'}";
+  # $cook="name\:$in{'name'}\,email\:$in{'email'}\,url\:$in{'url'}\,pwd\:$in{'pwd'}\,pview\:$in{'pview'}";
+
+  #UrlEncode name
+  my $c_name = $in{'name'};
+  $c_name =~ s/([^\w\=\& ])/'%' . unpack("H2", $1)/eg;
+  $c_name =~ tr/ /+/;
+
+  $cook="name\:$c_name\,email\:$in{'email'}\,url\:$in{'url'}\,pwd\:$in{'pwd'}\,pview\:$in{'pview'}";
+
   print "Set-Cookie: WebForum=$cook; expires=$date_gmt\n";
 }
 
@@ -1382,6 +1390,11 @@ sub get_cookie {
     $COOKIE{$name} = $value;
   }
   $c_name  = $COOKIE{'name'};
+
+  #URLdecode name
+  $c_name =~ s/\+/ /g;
+  $c_name =~ s/%([0-9a-fA-F][0-9a-fA-F])/pack("C",hex($1))/eg;
+
   $c_email = $COOKIE{'email'};
   $c_url   = $COOKIE{'url'};
   $c_pwd   = $COOKIE{'pwd'};
