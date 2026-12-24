@@ -8,17 +8,15 @@
 #  基本設定  #
 #============#
 
-# カウントファイル
-$numfile = './pastno.dat';
+# 設定ファイル読み込み
+if ( -f "./wforum_cnf.pl" ){
+	require './wforum_cnf.pl';
+}else{
+	require './wforum_cnf.pl.md';
+}
 
 # スクリプト名
 $script  = './index.cgi';
-
-# 掲示板への戻り先
-$bbsurl  = './wforum.cgi';
-
-# methodの形式
-$method  = 'POST';
 
 # 過去ログのディレクトリURL（http:// から記述）
 $past_url = "http://www.host.ne.jp/~user/bbs";

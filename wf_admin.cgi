@@ -15,30 +15,16 @@ $ver = 'WF ADMIN v2.6';
 # require './jcode.pl';
 use Encode;
 
-# パスワード (半角英数字で)
-$pass = '0123';
+
+# 設定ファイル読み込み
+if ( -f "./wforum_cnf.pl" ){
+	require './wforum_cnf.pl';
+}else{
+	require './wforum_cnf.pl.md';
+}
 
 # スクリプト名
 $script  = './wf_admin.cgi';
-
-# ログファイル
-$logfile = './wforum.log';
-
-# 掲示板のファイル
-$bbsurl  = './wforum.cgi';
-
-# タグ処理 (0=no 1=yes)
-$tagkey = 0;
-
-# ロックファイル (wforum.cgiの設定に合わせること）
-$lockfile = './wforum.lock';
-
-# ロックファイルの使用
-#（0=no 1=symlink関数 2=open関数)
-$lockkey = 0;
-
-# methodの形式 (POST/GET)
-$method = 'POST';
 
 # bodyタグ
 $body = '<BODY BGCOLOR="#F1F1F1" TEXT="#000000" link="#0000E3" vlink="#008080">';
