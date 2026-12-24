@@ -57,7 +57,7 @@ if ($mode eq "jump") {
 $past_url =~ s/\/$//;
 
 # カウントファイル読み込み
-open(IN,"$numfile") || &error("Open Error : $numfile");
+open(IN,"$past_num") || &error("Open Error : $past_num");
 $no = <IN>;
 close(IN);
 
