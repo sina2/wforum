@@ -17,10 +17,10 @@ use Encode;
 
 
 # 設定ファイル読み込み
-if ( -f "./wforum_cnf.pl" ){
-	require './wforum_cnf.pl';
+if ( -f "./.config.pl" ){
+	require './.config.pl';
 }else{
-	require './wforum_cnf.pl.md';
+	require './.config.pl.md';
 }
 
 # スクリプト名
